@@ -1,6 +1,7 @@
 <script lang="ts">
     import type { PointKey, SparseGrid, GridUpdater, Automaton } from "#lib/types.ts";
     import ConwayCA from "#lib/automata/conway.ts";
+    import EvoloopCA, { makeSpecies13Loop } from "#lib/automata/evoloop.ts";
 
     let bounds = $state({
         startX: -20,
@@ -9,15 +10,9 @@
         endY: 20,
     });
 
-    let caGrid: Record<PointKey, number> = $state({
-        "0,0": 1,
-        "1,1": 1,
-        "1,2": 1,
-        "0,2": 1,
-        "-1,2": 1,
-    });
+    let caGrid: Record<PointKey, number> = $state(makeSpecies13Loop(0, 0));
 
-    let colorsMap: Record<number, [number, number, number]> = $state(ConwayCA.colors);
+    let colorsMap: Record<number, [number, number, number]> = $state(EvoloopCA.colors);
 
     function scrollDisplay(direction: "up" | "down" | "left" | "right") {
         if (direction === "up") {
@@ -35,7 +30,7 @@
     }
 
     function updateGrid() {
-        caGrid = ConwayCA.updater(caGrid);
+        caGrid = EvoloopCA.updater(caGrid);
     }
 </script>
 
