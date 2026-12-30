@@ -32,6 +32,15 @@
     function updateGrid() {
         caGrid = EvoloopCA.updater(caGrid);
     }
+
+    let animationInterval: number = $state(-1);
+    function playAnimation() {
+        animationInterval = setInterval(updateGrid, 100);
+    }
+    function pauseAnimation() {
+        clearInterval(animationInterval);
+        animationInterval = -1;
+    }
 </script>
 
 <table class="border-collapse">
@@ -79,3 +88,7 @@
 </table>
 
 <button onclick={() => updateGrid()}>Update</button>
+<button onclick={() => {
+    if (animationInterval === -1) playAnimation();
+    else pauseAnimation();
+}}>Play/Pause</button>
